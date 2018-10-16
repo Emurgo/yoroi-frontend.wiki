@@ -1,9 +1,13 @@
 ## Reference
 
 https://github.com/trezor/connect/tree/develop/src/js/webextension
+
 https://github.com/trezor/connect
+
 https://github.com/trezor/trezor-mcu
+
 https://github.com/trezor/trezor-core
+
 https://github.com/trezor/trezord-go
 
 ## Emulator Trezor One
