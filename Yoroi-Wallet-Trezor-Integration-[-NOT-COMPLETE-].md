@@ -23,5 +23,5 @@ OS : Ubuntu 16.04.5 Desktop http://releases.ubuntu.com/16.04/
 9.  sudo apt-get install libsdl2-2.0-0
 10. cd trezor-mcu
 11. sudo ./build.sh EMU
-12. sudo ./trezor-emulator-v[X.X...].elf
+12. sudo ./build/trezor-emulator-v[X.X...].elf
 13. For Test: goto "https://trezor.io/start/" and select "Trezor One" then select "Continue to wallet"
