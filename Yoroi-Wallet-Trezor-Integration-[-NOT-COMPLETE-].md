@@ -1,4 +1,5 @@
 ## Reference
+
 https://github.com/trezor/connect/tree/develop/src/js/webextension
 https://github.com/trezor/connect
 https://github.com/trezor/trezor-mcu
