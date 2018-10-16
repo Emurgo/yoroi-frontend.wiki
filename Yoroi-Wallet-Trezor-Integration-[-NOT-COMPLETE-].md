@@ -3,6 +3,7 @@ https://github.com/trezor/connect/tree/develop/src/js/webextension
 https://github.com/trezor/connect
 https://github.com/trezor/trezor-mcu
 https://github.com/trezor/trezor-core
+https://github.com/trezor/trezord-go
 
 ## Emulator Trezor One
 OS : Ubuntu 16.04.5 Desktop http://releases.ubuntu.com/16.04/
