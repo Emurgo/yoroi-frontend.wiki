@@ -190,6 +190,8 @@ scripts => change build script to move static files(js/html) needed for Trezor c
 https://drive.google.com/open?id=1kz9TSb-XvXCbycRmka-sAIu4sJsKQa3C
 
 
-### Send ADA using Trezor Sign Transaction (TODO)
+### Send ADA using Trezor Sign Transaction
+[TODO]
 
-## Reference (TODO)
+## Reference
+[TODO]
