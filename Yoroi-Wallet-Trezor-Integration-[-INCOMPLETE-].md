@@ -186,6 +186,10 @@ chrome/manifest.[ENV].json => Add permission to allow Trezor Connect API and loa
 scripts => change build script to move static files(js/html) needed for Trezor connection to build directory
 ```
 
-4. getting public key from Trezor Wallet.  
+5. getting public key from Trezor Wallet.  
 https://drive.google.com/open?id=1kz9TSb-XvXCbycRmka-sAIu4sJsKQa3C
 
+
+### Send ADA using Trezor Sign Transaction (TODO)
+
+## Reference (TODO)
