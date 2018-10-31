@@ -1,3 +1,59 @@
+## Introduction
+With this functionality user would be able to use Yoroi Wallet with Trezor Hardware Wallet.
+
+User  could:
+1. Create/Use Cardano ADA Wallet account without Yoroi recovery seed and password.
+2. Send ADA using Trezor Sign Transaction (without Yoroi password).
+
+## Benefits
+1. Improved security
+
+## Prerequisite
+1. Only supported for Trezor T model with Version 2.0.8 or later.
+2. Does not supports Trezor One model.
+3. Trezor device firmware should installed(Trezor comes with no firmware installed) and initialized(backup process done).
+4. Trezor device should be connected with computer and must be in unlocked state(screen unlock).
+5. Trezor device is needed to create wallet account and do transactions. 
+6. Existing users must create a new Yoroi account to use with Trezor Device, can't use existing Yoroi account.
+7. Existing users have to manually transfer ADA from existing Yoroi Wallet to Trezor Integrated Yoroi Wallet.
+
+## Trezor Integrated Wallet Creation
+1. Install supported version of Yoroi.
+2. Select Language and Terms.
+3. Select Connect to Trezor Hardware Wallet on Add Wallet page.
+4. Connect Trezor device to computer and follow steps to export public key.
+
+## Send ADA using Trezor Sign Transaction
+1. Goto Send Tab as usual, fill receiver's address and amount.
+2. Press NEXT button and select option to sign transaction.
+3. Approve transaction on Trezor device.
+
+## Low Level Implementation Design
+
+### Trezor Integrated Wallet Creation
+1. For any Yoroi Wallet account we need to create `adaWallet`, `masterKey` and `cryptoAccount` object.  
+`adaWallet`     = no change  
+`masterKey`     = use exported public key from Trezor device as master key  
+`cryptoAccount` = use object like below
+```
+const cryptoAccount = {
+  root_cached_key: use exported public key from Trezor device,
+  derivation_scheme: 'V2',
+  account: 0
+};
+```
+
+2. `localStorage` changes
+
+
+
+
+
+
+
+
+
+
 ## Reference
 
 https://github.com/trezor/connect/tree/develop/src/js/webextension
