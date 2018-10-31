@@ -45,6 +45,96 @@ const cryptoAccount = {
 
 2. `localStorage` changes
 
+BEFORE:    
+```
+ACCOUNT = {
+"account": 0,
+"root_cached_key": "root_cached_key",
+"derivation_scheme": "V2"
+}
+```
+```
+LAST_BLOCK_NUMBER = "last_block_number"
+```
+```
+WALLET = {
+  "adaWallet": {
+    "cwAccountsNumber": 1,
+    "cwAmount": {
+      "getCCoin": "1000000"
+    },
+    "cwId": "1",
+    "cwMeta": {
+      "cwAssurance": "CWANormal",
+      "cwName": "TEST-ADA",
+      "cwUnit": 0
+    },
+    "cwPassphraseLU": "2018-10-26T18:26:43+09:00"
+  },
+  "masterKey": "masterKey"
+}
+```
+```
+testnet-TERMS-OF-USE-ACCEPTANCE = true
+```
+```
+testnet-USER-LOCALE = en-US
+```
+
+AFTER:
+```
+ACCOUNT = {
+"account": 0,
+"root_cached_key": "public key from Trezor device",
+"derivation_scheme": "V2"
+}
+```
+```
+LAST_BLOCK_NUMBER = "last_block_number"
+```
+```
+WALLET = {
+  "adaWallet": {
+    "cwAccountsNumber": 1,
+    "cwAmount": {
+      "getCCoin": "1000000"
+    },
+    "cwId": "1",
+    "cwMeta": {
+      "cwAssurance": "CWANormal",
+      "cwName": "TEST-ADA",
+      "cwUnit": 0
+    },
+    "cwPassphraseLU": "2018-10-26T18:26:43+09:00"
+  },
+  "masterKey": "public key from Trezor device",
+  "walletTypeInfo": {
+    "type": "CWTHardware",
+    "vendorInfo": {
+      "vendor": "trezor.io",
+      "model": "T",
+      "deviceId": "deviceId",
+      "lable": "T1",
+      "majorVersion": 2,
+      "minorVersion": 0,
+      "patchVersion": 8,
+      "language": "english"
+    }
+  }
+}
+```
+```
+testnet-TERMS-OF-USE-ACCEPTANCE = true
+```
+```
+testnet-USER-LOCALE = en-US
+```
+
+3. getting public key from Trezor Wallet.
+https://drive.google.com/open?id=1kz9TSb-XvXCbycRmka-sAIu4sJsKQa3C
+
+
+
 
 
 
