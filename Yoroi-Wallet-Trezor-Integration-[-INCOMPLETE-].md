@@ -132,6 +132,7 @@ testnet-USER-LOCALE = en-US
 
 3. getting public key from Trezor Wallet.
 https://drive.google.com/open?id=1kz9TSb-XvXCbycRmka-sAIu4sJsKQa3C
+![](https://drive.google.com/open?id=1kz9TSb-XvXCbycRmka-sAIu4sJsKQa3C)
 
 
 
