@@ -26,21 +26,20 @@ User will be able to:
 ## Low Level Implementation Design
 
 ### Trezor Integrated Wallet Creation
-1. For any Yoroi Wallet account we need to create `adaWallet`, `masterKey` and `cryptoAccount` object.  
-`adaWallet`     = no change  
-`masterKey`     = use exported public key from Trezor device as master key  
-`cryptoAccount` = use object like below
+1. For a Yoroi Wallet, we need to create: `adaWallet` and `cryptoAccount` objects.  
+`adaWallet`     = no change on how we were using it before
+`cryptoAccount` = we need to create it manually, because to create it with rust-cardano we would need the master private key, which we don’t have. This object is created in the following way:
 ```
 const cryptoAccount = {
-  root_cached_key: use exported public key from Trezor device,
+  root_cached_key: use exported public master key from Trezor device,
   derivation_scheme: 'V2',
-  account: 0
+  account: 0 // we currently only support one account in Yoroi.
 };
 ```
 
 2. `localStorage` changes
 
-BEFORE:    
+Before:    
 ```
 ACCOUNT = {
 "account": 0,
@@ -69,18 +68,12 @@ WALLET = {
   "masterKey": "masterKey"
 }
 ```
-```
-testnet-TERMS-OF-USE-ACCEPTANCE = true
-```
-```
-testnet-USER-LOCALE = en-US
-```
 
 AFTER:
 ```
 ACCOUNT = {
 "account": 0,
-"root_cached_key": "public key from Trezor device",
+"root_cached_key": "master public key from Trezor device",
 "derivation_scheme": "V2"
 }
 ```
@@ -118,12 +111,6 @@ WALLET = {
   }
 }
 ```
-```
-testnet-TERMS-OF-USE-ACCEPTANCE = true
-```
-```
-testnet-USER-LOCALE = en-US
-```
 
 3. app/domain/Wallet.js `Wallet` changes
 ```
@@ -145,7 +132,7 @@ export type HardwareWalletVendorInfo = {
     vendor : string,
     model: string,
     deviceId: string,
-    lable: string,
+    label: string,
     majorVersion: string,
     minorVersion: string,
     patchVersion: string,
