@@ -22,7 +22,7 @@ User  could:
 2. Select Language and Terms.
 3. Select Connect to Trezor Hardware Wallet on Add Wallet page.
 4. Connect Trezor device to computer and follow steps to export public key.
-5. User needs to enter/edit wallet name, by default, Trezor device name will be fetched and user can use it as wallet name(it will not synced with Trezor device name even if user changes Trezor device name late) plus user can also give name of his/her choice.
+5. User needs to enter/edit wallet name, by default, Trezor device name will be fetched and user can use it as wallet name(it will not synced with Trezor device name even if user changes Trezor device name late) or user can  give name of his/her choice.
 
 ## Send ADA using Trezor Sign Transaction
 1. Goto Send Tab as usual, fill receiver's address and amount.
