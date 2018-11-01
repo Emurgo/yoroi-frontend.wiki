@@ -1,33 +1,27 @@
 ## Introduction
-With this functionality user would be able to use Yoroi Wallet with Trezor Hardware Wallet.
+With this functionality an user would be able to use a Trezor Hardware Wallet with Yoroi.
 
-User  could:
-1. Create/Use Cardano ADA Wallet account without Yoroi recovery seed and password.
-2. Send ADA using Trezor Sign Transaction (without Yoroi password).
+User will be able to:
+1. Setup a new Yoroi Wallet without exposing its private key/ mnemonics in a computer.
+2. Send ADA using the Trezor Wallet Security.
 
 ## Benefits
-1. Improved security
+1. Improved security by using an external hardware.
 
 ## Prerequisite
-1. Only supported for Trezor T model with Version 2.0.8 or later.
-2. Does not supports Trezor One model.
-3. Trezor device firmware should installed(Trezor comes with no firmware installed) and initialized(backup process done).
-4. Trezor device should be connected with computer and must be in unlocked state(screen unlock).
-5. Trezor device is needed to create wallet account and do transactions. 
-6. Existing users must create a new Yoroi account to use with Trezor Device, can't use existing Yoroi account.
-7. Existing users have to manually transfer ADA from existing Yoroi Wallet to Trezor Integrated Yoroi Wallet.
+1. Trezor Model T - Version 2.0.8 or later. (Support for Trezor One is supposed to come by mid-next year according to some information in Reddit).
+2. Initial configuration of the Trezor should have been already done.
 
 ## Trezor Integrated Wallet Creation
-1. Install supported version of Yoroi.
-2. Select Language and Terms.
-3. Select Connect to Trezor Hardware Wallet on Add Wallet page.
-4. Connect Trezor device to computer and follow steps to export public key.
-5. User needs to enter/edit wallet name, by default Trezor device name will be fetched and user can use it as wallet name(it will not be synced with Trezor device name even if user changes Trezor device name late) or user can  give name of his/her choice.
+1. Install or update to a supported version of Yoroi.
+2. Select Connect to Trezor Hardware Wallet in the main Yoroi page - where Restore Wallet and Create Wallet also appears -.
+4. Connect the Trezor device to the computer and follow the steps to export the master public key for a Cardano Wallet.
+5. By default, Yoroi will use the Trezor device name as the wallet name, but it can be modified by the user.
 
-## Send ADA using Trezor Sign Transaction
-1. Goto Send Tab as usual, fill receiver's address and amount.
+## Send ADA using Trezor
+1. Go to the Send Tab as usual, fill with the receiver's address and desire amount.
 2. Press NEXT button and select option to sign transaction.
-3. Approve transaction on Trezor device.
+3. Approve the transaction on the Trezor device.
 
 ## Low Level Implementation Design
 
