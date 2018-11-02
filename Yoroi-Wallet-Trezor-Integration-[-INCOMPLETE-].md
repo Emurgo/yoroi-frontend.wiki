@@ -26,12 +26,12 @@ User will be able to:
 ## Low Level Implementation Design
 
 ### Trezor Integrated Wallet Creation
-1. For a Yoroi Wallet, we need to create: `adaWallet` and `cryptoAccount` objects.  
-`adaWallet`     = no change on how we were using it before
+1. For a Yoroi Wallet, we need to create: `adaWallet` and `cryptoAccount` objects.<br/>
+`adaWallet`     = no change on how we were using it before  
 `cryptoAccount` = we need to create it manually, because to create it with rust-cardano we would need the master private key, which we don’t have. This object is created in the following way:
 ```
 const cryptoAccount = {
-  root_cached_key: use exported public master key from Trezor device,
+  root_cached_key: 'master public key',
   derivation_scheme: 'V2',
   account: 0 // we currently only support one account in Yoroi.
 };
@@ -43,7 +43,7 @@ Before:
 ```
 ACCOUNT = {
 "account": 0,
-"root_cached_key": "root_cached_key",
+"root_cached_key": "master public key",
 "derivation_scheme": "V2"
 }
 ```
@@ -65,11 +65,11 @@ WALLET = {
     },
     "cwPassphraseLU": "2018-10-26T18:26:43+09:00"
   },
-  "masterKey": "masterKey"
+  "masterKey": "master private Key"
 }
 ```
 
-AFTER:
+After:
 ```
 ACCOUNT = {
 "account": 0,
@@ -93,20 +93,17 @@ WALLET = {
       "cwName": "TEST-ADA",
       "cwUnit": 0
     },
-    "cwPassphraseLU": "2018-10-26T18:26:43+09:00"
-  },
-  "masterKey": "public key from Trezor device",
-  "walletTypeInfo": {
-    "type": "CWTHardware",
-    "vendorInfo": {
+    "cwType": "CWTHardware",
+    "cwHardwareInfo": {
       "vendor": "trezor.io",
-      "model": "T",
-      "deviceId": "deviceId",
-      "lable": "T1",
+      "deviceId": "device id",
+      "label": "device label",
+      "language": "english",
       "majorVersion": 2,
       "minorVersion": 0,
       "patchVersion": 8,
-      "language": "english"
+      "model": "T",
+      "publicMasterKey": "master public key"
     }
   }
 }
@@ -116,7 +113,8 @@ WALLET = {
 ```
   id: string = '';
   address: string = 'current address';
-new ->  typeInfo : WalletTypeInfo;
+new-> type : WalletType = WalletTypeOption.WEB_WALLET;
+new-> hardwareInfo : ?WalletHardwareInfo;
   @observable name: string = '';
   @observable amount: BigNumber;
   @observable assurance: AssuranceModeOption;
@@ -124,24 +122,20 @@ new ->  typeInfo : WalletTypeInfo;
 ```
 
 ```
-app/types/walletTypes.js
+app/types/WalletTypes.js
 // @flow
-export type WalletType = 'CWTWeb' | 'CWTHardwareBacked';
+export type WalletType = 'CWTWeb' | 'CWTHardware';
 
-export type HardwareWalletVendorInfo = {
-    vendor : string,
-    model: string,
-    deviceId: string,
-    label: string,
-    majorVersion: string,
-    minorVersion: string,
-    patchVersion: string,
-    language: string
-};
-
-export type WalletTypeInfo = {
-    type: WalletType,
-    vendorInfo: ?HardwareWalletVendorInfo
+export type WalletHardwareInfo = {
+  vendor : string,
+  model: string,
+  deviceId: string,
+  label: string,
+  majorVersion: string,
+  minorVersion: string,
+  patchVersion: string,
+  language: string,
+  publicMasterKey: string,
 };
 ```
 
