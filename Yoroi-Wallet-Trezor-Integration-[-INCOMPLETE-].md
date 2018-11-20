@@ -173,4 +173,7 @@ https://drive.google.com/open?id=1kz9TSb-XvXCbycRmka-sAIu4sJsKQa3C
 [TODO]
 
 ## Reference
-[TODO]
+1. https://github.com/trezor/connect
+2. https://github.com/trezor/trezor-core
+3. https://github.com/trezor/trezord-go
+4. https://doc.satoshilabs.com/
