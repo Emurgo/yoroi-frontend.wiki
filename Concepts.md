@@ -1,1 +1,1 @@
-- Cardano Token Deposit Explained ("min ADA required")
+- [Cardano Token Deposit Explained ("min ADA required")](../Cardano-Token-Deposit-Explained)
