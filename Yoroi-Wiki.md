@@ -1,6 +1,6 @@
-# Welcome to the Yoroi Cardano ADA wallet wiki!
+# Welcome to the Yoroi Cardano ADA wallet wiki
 
-## Section: Concepts
+## Concepts
 
 Explaining some hidden tricky underlying fundamentals for better understanding of what the wallet is doing under the hood
 
