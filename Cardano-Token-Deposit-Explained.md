@@ -1,5 +1,3 @@
-# Cardano Token Deposit Explained
-
 ## Intro
 
 Storing any assets on the Cardano blockchain "costs" some money, but you are not actually paying them to anyone, instead you are just depositing them as a collateral to ensure that you have some motivation to not leave lots of worthless assets just lying around forever and forget about them.
